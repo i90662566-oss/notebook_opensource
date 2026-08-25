@@ -26,6 +26,9 @@ class NotebookApp(App):
         layout.add_widget(self.text_input)
 
         btn_layout = BoxLayout(orientation="horizontal", spacing=10, size_hint=(1, 0.15))
+        self.lbl=Label(text="")
+        btn_layout.add_widget(self.lbl)
+
 
         btn_create = Button(text="Создать файл", size_hint=(0.3, 1))
         btn_create.bind()
@@ -38,6 +41,12 @@ class NotebookApp(App):
 
         btn_clear = Button(text="Очистить", size_hint=(0.3, 1))
         btn_clear.bind(on_press=self.clear)
+        btn_bigger=Button(text="+", size_hint=(0.3, 1))
+        btn_lower = Button(text="-", size_hint=(0.3, 1))
+        btn_lower.bind(on_press=self.minus)
+        btn_layout.add_widget(btn_lower)
+        btn_layout.add_widget(btn_bigger)
+        btn_bigger.bind(on_press=self.plus)
 
 
         btn_layout.add_widget(btn_create)
@@ -50,11 +59,13 @@ class NotebookApp(App):
     def save(self, instance):
         text=self.text_input.text
         if text.strip()=="":
-            print("nothing to save")
+            self.lbl.text="nothing to save"
+
             return
         path = Path.home()/"Documents/notes.txt"
         path.write_text(text,encoding="utf-8")
-        print(f"saving to {path}")
+        self.lbl.text=f"saving to {path}"
+
         path.touch(exist_ok=True)
 
 
@@ -73,10 +84,11 @@ class NotebookApp(App):
             self.text_input.text=""
         path = Path.home()/"Documents/notes.txt"
         path.write_text(text,encoding="utf-8")
-        print(f"created in {path}")
-
-
-
+        self.lbl.text=f"created in {path}"
+    def plus(self, instance):
+        self.text_input.font_size += 5
+    def minus(self,instance):
+        self.text_input.font_size -= 5
 
 
 if __name__ == "__main__":
